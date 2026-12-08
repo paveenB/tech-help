@@ -1,0 +1,15 @@
+{
+  "title": "Find Mac settings",
+  "summary": "Start here if you are not sure where to look for Displays or Sound on a Mac.",
+  "owner": "Technology Help maintainers",
+  "device": "Mac",
+  "source": "mac-basics.html#find-settings",
+  "image": "/tech-help/assets/mac-settings-location-generic.webp",
+  "image_alt": "Example System Settings window showing Displays and Sound in the left sidebar",
+  "steps": [
+    "Click the Apple logo at the very top-left of your Mac screen.",
+    "Choose System Settings.",
+    "Look down the left sidebar for Displays or Sound. Scroll the sidebar if needed."
+  ],
+  "note": "Edited example with generic account and device names. Your macOS version and available options may look different."
+}
