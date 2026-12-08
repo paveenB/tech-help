@@ -69,3 +69,12 @@
     }
   });
 })();
+
+
+// Keep the support link usable until the assistant scripts finish loading.
+(() => {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css'; document.head.append(css);
+  const engine = document.createElement('script'); engine.src = 'electra-engine.js';
+  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js'; document.body.append(ui);};
+  document.body.append(engine);
+})();

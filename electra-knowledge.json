@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "mode": "guided-prototype",
+  "description": "Selected answers based on existing site guides. No generative AI or uploaded documents are processed.",
+  "entries": [
+    {
+      "id": "zoom-sso",
+      "title": "Sign in to Zoom with SSO",
+      "url": "zoom-workplace.html#sign-in",
+      "terms": "zoom login log in sign in sso account university domain",
+      "steps": [
+        "Open Zoom Workplace and choose Sign In.",
+        "Choose SSO (the key icon), enter su as the company domain, and continue.",
+        "Complete university sign-in in your browser, then open Zoom Workplace when prompted."
+      ]
+    },
+    {
+      "id": "zoom-audio",
+      "title": "Check Zoom audio",
+      "url": "zoom-workplace.html#audio-video",
+      "terms": "zoom sound audio speaker microphone mic hear muted",
+      "steps": [
+        "In your Zoom meeting, look at the bottom-left toolbar and select the arrow beside Audio.",
+        "Choose the intended microphone and speaker. Make sure you are not muted.",
+        "Use Test Speaker & Microphone to check the devices."
+      ]
+    },
+    {
+      "id": "zoom-camera",
+      "title": "Choose a Zoom camera",
+      "url": "zoom-workplace.html#audio-video",
+      "terms": "zoom camera video webcam",
+      "steps": [
+        "In your meeting, select the arrow beside Video in the bottom toolbar.",
+        "Choose the intended camera, then check the preview.",
+        "If it does not work, close other apps using the camera and check camera permission."
+      ]
+    },
+    {
+      "id": "zoom-share",
+      "title": "Share content and sound in Zoom",
+      "url": "zoom-sharing.html",
+      "terms": "zoom share sharing screen video sound remote participants permission",
+      "steps": [
+        "In your meeting, select Share in the bottom toolbar.",
+        "Choose the intended screen or application. To send video audio to remote participants, select Share sound.",
+        "Select Share. Use Stop Share when finished. The illustrated guide also covers Mac screen permissions."
+      ]
+    },
+    {
+      "id": "mac-settings",
+      "title": "Find Mac settings",
+      "url": "mac-basics.html#find-settings",
+      "terms": "mac macbook settings where find system apple menu",
+      "steps": [
+        "Click the Apple logo at the very top-left of the Mac screen.",
+        "Choose System Settings.",
+        "Use the left sidebar to choose Displays or Sound; scroll the sidebar if needed."
+      ]
+    },
+    {
+      "id": "mac-sound",
+      "title": "Choose Mac sound output",
+      "url": "mac-basics.html#sound",
+      "terms": "mac macbook sound audio speaker volume no sound silent",
+      "steps": [
+        "Check that the video or app is not muted.",
+        "Open Apple menu → System Settings → Sound in the left sidebar.",
+        "Under Output & Input, choose Output and the intended speaker or room display. Check room volume and mute, then test."
+      ]
+    },
+    {
+      "id": "mac-display",
+      "title": "Mirror or extend a Mac display",
+      "url": "mac-basics.html#mirror",
+      "terms": "mac macbook display mirror extend screen wallpaper notes",
+      "steps": [
+        "Connect to the room display, then open Apple menu → System Settings → Displays.",
+        "Select the connected display. Use Use as to choose mirroring or an extended display; labels vary by macOS version.",
+        "For an extended desktop, move the presentation onto the room screen. Mirroring shows the same content on both screens."
+      ]
+    },
+    {
+      "id": "ipad-share",
+      "title": "Share an iPad screen",
+      "url": "ipad-basics.html#ipad-tv",
+      "terms": "ipad apple tv airplay mirror share screen control center",
+      "steps": [
+        "Select the Apple TV source using the room controls.",
+        "On the iPad, swipe down from the top-right corner to open Control Center.",
+        "Tap Screen Mirroring (two overlapping rectangles), choose the room Apple TV, and enter the displayed code if prompted."
+      ]
+    },
+    {
+      "id": "hdmi",
+      "title": "Connect a laptop with HDMI or USB-C",
+      "url": "connect-present.html#wired-laptop",
+      "terms": "hdmi usb c cable wired laptop projector television adapter",
+      "steps": [
+        "Connect the cable at the lectern or conference table; use the appropriate adapter if needed.",
+        "Select the laptop, guest, USB-C, or HDMI source shown on that room’s controls.",
+        "On a Mac, choose whether to mirror or extend the display. Control labels vary by room."
+      ]
+    },
+    {
+      "id": "room-computer",
+      "title": "Use the room computer",
+      "url": "connect-present.html#room-computer",
+      "terms": "room computer mac mini lectern podium",
+      "steps": [
+        "Wake the room controls.",
+        "Select the room computer or Mac mini source, then open the presentation.",
+        "Close personal files and sign out when finished."
+      ]
+    },
+    {
+      "id": "mac-airplay",
+      "title": "Connect a Mac to Apple TV",
+      "url": "connect-present.html#apple-tv-connection",
+      "terms": "mac apple tv airplay wireless screen mirroring",
+      "steps": [
+        "Select Apple TV using the room controls.",
+        "On the Mac, open Control Center in the top-right menu bar, then select Screen Mirroring.",
+        "Choose the room Apple TV and enter the displayed code if prompted. Disconnect Screen Mirroring when finished."
+      ]
+    },
+    {
+      "id": "powerpoint",
+      "title": "Present with PowerPoint",
+      "url": "presentation-help.html#powerpoint",
+      "terms": "powerpoint slides slideshow presenting presenter notes",
+      "steps": [
+        "Open your PowerPoint file and find the Slide Show tab.",
+        "Start the slideshow from the beginning or the current slide.",
+        "If using Presenter View, check the room display to confirm the audience sees slides and your notes stay private."
+      ]
+    },
+    {
+      "id": "slides",
+      "title": "Present with Google Slides",
+      "url": "presentation-help.html#google-slides",
+      "terms": "google slides slideshow presenting presenter notes",
+      "steps": [
+        "Open your presentation in Google Slides and find Slideshow near the top-right.",
+        "Use the adjacent menu for Presenter view when you need speaker notes.",
+        "Check what appears on the room display before presenting."
+      ]
+    },
+    {
+      "id": "keynote",
+      "title": "Present with Keynote",
+      "url": "presentation-help.html#keynote",
+      "terms": "keynote slides slideshow presenting presenter notes",
+      "steps": [
+        "Open the presentation in Keynote and find Play in the toolbar.",
+        "Start the presentation and check which display shows the slides.",
+        "Check the audience display before using presenter notes."
+      ]
+    },
+    {
+      "id": "recording",
+      "title": "Find a Zoom recording in Panopto",
+      "url": "zoom-recordings-panopto.html",
+      "terms": "zoom recording panopto find missing video",
+      "steps": [
+        "For faculty and staff, look in Panopto under My Folder → Zoom Recordings.",
+        "Open the guide for transfer and destination-folder details."
+      ]
+    }
+  ]
+}

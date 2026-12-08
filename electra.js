@@ -1,0 +1,83 @@
+(() => {
+  'use strict';
+  const launcher = document.querySelector('.floating-help');
+  if (!launcher || document.getElementById('electra-panel')) return;
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'floating-help electra-launcher';
+  button.textContent = 'Ask Electra'; button.setAttribute('aria-controls', 'electra-panel');
+  button.setAttribute('aria-expanded', 'false'); launcher.replaceWith(button);
+  const panel = document.createElement('section');
+  panel.id = 'electra-panel'; panel.hidden = true; panel.setAttribute('aria-labelledby', 'electra-title');
+  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Electra</h2><span>Your Technology Help assistant</span></div><button type="button" aria-label="Close Electra">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Electra" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Electra’s knowledge</a></p>';
+  document.body.append(panel);
+  const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
+  const suggestions = panel.querySelector('.electra-suggestions');
+  let knowledge, context = '', busy = false;
+  function message(text, who = 'Electra') {
+    const item = document.createElement('div'); item.className = 'electra-message';
+    const label = document.createElement('strong'); label.textContent = who;
+    const body = document.createElement('p'); body.textContent = text;
+    item.append(label, body); log.append(item); item.scrollIntoView({block:'nearest'}); return item;
+  }
+  function choices(items) {
+    suggestions.replaceChildren();
+    for (const text of items) {const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => ask(text); suggestions.append(b);}
+  }
+  function open() {
+    panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
+  }
+  function close() {panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus();}
+  button.onclick = () => panel.hidden ? open() : close();
+  panel.querySelector('[aria-label="Close Electra"]').onclick = close;
+  panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
+  message('Hi, I’m Electra. What are you trying to do? I can help with common Zoom, Mac, iPad, and presentation tasks.');
+  choices(['Sign in to Zoom', 'No sound', 'Share my screen', 'Connect with HDMI']);
+  async function loadKnowledge() {
+    if (!knowledge) {
+      const response = await fetch('electra-knowledge.json');
+      if (!response.ok) throw new Error('Knowledge unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data.entries)) throw new Error('Invalid knowledge');
+      knowledge = data.entries;
+    }
+    return knowledge;
+  }
+  async function ask(raw) {
+    const query = raw.trim(); if (!query || busy) return;
+    input.value = ''; message(query, 'You'); choices([]);
+    const q = query.toLowerCase();
+    if (/^(new question|start over|reset)$/.test(q)) {context = ''; message('What would you like help with?'); choices(['Sign in to Zoom','No sound','Share my screen']); return;}
+    if (/\b(human|helpdesk|help desk|live chat|support|emergency)\b/.test(q)) {
+      const m = message('Live chat is not connected. Contact the Help Desk at 540-665-5555 or helpdesk@su.edu.');
+      const a = document.createElement('a'); a.href = 'resources.html#support'; a.textContent = 'View support options'; m.append(a); return;
+    }
+    if (/\bzoom rooms?\b|\btap\b|\bqsys\b/.test(q) && !/\bcomputer|laptop\b/.test(q)) {
+      message('Zoom Room instructions on this site are review drafts. I cannot confirm that a room has a deployed Zoom Room. For presenting now, which source are you using?');
+      choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
+    }
+    if (/\b(sound|audio|hear|speaker|mic|microphone)\b/.test(q) && !/\b(zoom|mac|macbook|ipad)\b/.test(q)) {
+      context = 'audio'; message('Is the sound problem in Zoom, or with sound playing from your Mac?'); choices(['Zoom audio','Mac sound']); return;
+    }
+    if (/\b(share|mirror)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|hdmi|apple|powerpoint|keynote)\b/.test(q)) {
+      context = 'share'; message('Where do you want to show your screen?'); choices(['Share in Zoom','Mac Apple TV','iPad Apple TV']); return;
+    }
+    let effective = query;
+    if (/^(zoom|mac|macbook|ipad)$/.test(q) && context) effective += ' ' + context;
+    context = '';
+    busy = true; panel.querySelector('form button').disabled = true;
+    try {
+      const found = window.ElectraEngine.find(effective, await loadKnowledge());
+      if (!found.length) {message('I don’t have a matching answer in this prototype. Try a more specific task, browse the site, or contact the Help Desk.'); choices(['Sign in to Zoom','Connect with HDMI','Contact support']); return;}
+      const entry = found[0]; const item = message(entry.title);
+      const list = document.createElement('ol');
+      for (const step of entry.steps) {const li = document.createElement('li'); li.textContent = step; list.append(li);}
+      const a = document.createElement('a'); a.href = entry.url; a.textContent = 'Open source guide and screenshots';
+      item.append(list, a);
+      if (found.length > 1) {const p = document.createElement('p'); p.textContent = 'Related guides:'; item.append(p); for (const other of found.slice(1)) {const link = document.createElement('a'); link.href = other.url; link.textContent = other.title; link.className = 'electra-related'; item.append(link);}}
+      choices(['New question','Contact support']);
+    } catch (_) {message('I couldn’t load the guides. Please try again or use Resources & Support.'); choices(['Contact support']);}
+    finally {busy = false; panel.querySelector('form button').disabled = false; log.scrollTop = log.scrollHeight;}
+  }
+  panel.querySelector('form').onsubmit = event => {event.preventDefault(); ask(input.value);};
+  if (new URLSearchParams(location.search).get('electra') === 'open') open();
+})();
