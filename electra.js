@@ -4,12 +4,23 @@
   if (!launcher || document.getElementById('electra-panel')) return;
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'floating-help electra-launcher';
-  button.textContent = 'Ask Sue'; button.setAttribute('aria-controls', 'electra-panel');
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Ask Sue</span>'; button.setAttribute('aria-controls', 'electra-panel');
   button.setAttribute('aria-expanded', 'false'); launcher.replaceWith(button);
   const panel = document.createElement('section');
   panel.id = 'electra-panel'; panel.hidden = true; panel.setAttribute('aria-labelledby', 'electra-title');
   panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your OIT Technology Help Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Sue’s knowledge</a></p>';
   document.body.append(panel);
+  const intro = document.createElement('aside');
+  intro.className = 'electra-intro';
+  intro.setAttribute('aria-label', 'Meet Sue');
+  intro.innerHTML = '<div><strong>Need technology help?</strong><p>Ask Sue for quick steps and illustrated guides.</p></div><button type="button" aria-label="Dismiss Sue introduction">×</button>';
+  try { intro.hidden = sessionStorage.getItem('sue-intro-dismissed') === '1'; } catch (_) {}
+  document.body.append(intro);
+  function dismissIntro() {
+    intro.hidden = true;
+    try { sessionStorage.setItem('sue-intro-dismissed', '1'); } catch (_) {}
+  }
+  intro.querySelector('button').onclick = () => { dismissIntro(); button.focus(); };
   const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
   const suggestions = panel.querySelector('.electra-suggestions');
   let knowledge, context = '', busy = false;
@@ -24,7 +35,7 @@
     for (const text of items) {const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => ask(text); suggestions.append(b);}
   }
   function open() {
-    panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
+    dismissIntro(); panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
   }
   function close() {panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus();}
   button.onclick = () => panel.hidden ? open() : close();
