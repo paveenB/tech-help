@@ -75,6 +75,6 @@
 (() => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css'; document.head.append(css);
   const engine = document.createElement('script'); engine.src = 'electra-engine.js';
-  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=sue-1'; document.body.append(ui);};
+  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=sue-oit-1'; document.body.append(ui);};
   document.body.append(engine);
 })();

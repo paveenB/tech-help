@@ -8,7 +8,7 @@
   button.setAttribute('aria-expanded', 'false'); launcher.replaceWith(button);
   const panel = document.createElement('section');
   panel.id = 'electra-panel'; panel.hidden = true; panel.setAttribute('aria-labelledby', 'electra-title');
-  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your SU Electronic Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Sue’s knowledge</a></p>';
+  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your OIT Technology Help Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Sue’s knowledge</a></p>';
   document.body.append(panel);
   const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
   const suggestions = panel.querySelector('.electra-suggestions');
@@ -30,7 +30,7 @@
   button.onclick = () => panel.hidden ? open() : close();
   panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
-  message('Hi, I’m Sue, your SU Electronic Assistant. What do you need help with today? I can help with common Zoom, Mac, iPad, and presentation tasks.');
+  message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can help with common Zoom, Mac, iPad, and presentation tasks.');
   choices(['Sign in to Zoom', 'No sound', 'Share my screen', 'Connect with HDMI']);
   async function loadKnowledge() {
     if (!knowledge) {
@@ -67,7 +67,7 @@
     busy = true; panel.querySelector('form button').disabled = true;
     try {
       const found = window.ElectraEngine.find(effective, await loadKnowledge());
-      if (!found.length) {message('I don’t have a matching answer in this prototype. Try a more specific task, browse the site, or contact the Help Desk.'); choices(['Sign in to Zoom','Connect with HDMI','Contact support']); return;}
+      if (!found.length) {message('I specialize in OIT technology help. I don’t have a matching answer in this prototype. For a technology issue, try a more specific task or contact the Help Desk. For other university questions, contact the relevant department.'); choices(['Sign in to Zoom','Connect with HDMI','Contact support']); return;}
       const entry = found[0]; const item = message(entry.title);
       const list = document.createElement('ol');
       for (const step of entry.steps) {const li = document.createElement('li'); li.textContent = step; list.append(li);}
