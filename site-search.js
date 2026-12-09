@@ -73,7 +73,7 @@
 
 // Keep the support link usable until the assistant scripts finish loading.
 (() => {
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css?v=sue-panel-1'; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css?v=sue-panel-2'; document.head.append(css);
   const engine = document.createElement('script'); engine.src = 'electra-engine.js?v=troubleshooting-1';
   engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=sue-panel-1'; document.body.append(ui);};
   document.body.append(engine);
