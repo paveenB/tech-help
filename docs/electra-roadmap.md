@@ -1,7 +1,7 @@
-# Electra implementation and staff knowledge workflow
+# Sue implementation and staff knowledge workflow
 
 ## Shipped prototype
-- Shared `site-search.js` loads the accessible Ask Electra panel across root guide pages.
+- Shared `site-search.js` loads the accessible Ask Sue panel across root guide pages.
 - `electra-engine.js` ranks prepared answers from `electra-knowledge.json`.
 - No LLM, backend, document ingestion, staff authentication, upload endpoint, or conversation storage is connected.
 - Current content is based on existing public site guides, not institutional approval of new instructions.
@@ -9,7 +9,7 @@
 - `?electra=open` opens chat directly for a generic QR-code pilot. No room-specific answer is inferred.
 
 ## Confirmed product requirement
-Approved staff can add and edit documentation. Anyone can ask Electra questions based on published knowledge. Contributor access does not grant permission to publish confidential documents.
+Approved staff can add and edit documentation. Anyone can ask Sue questions based on published knowledge. Contributor access does not grant permission to publish confidential documents.
 
 ## Next implementation
 Select an SU-approved service for staff SSO, storage, ingestion and a server-side AI endpoint. GitHub Pages remains the public frontend; no API credentials belong in public JavaScript or this repository. Do not present a fake file-upload form before storage and authentication are configured.

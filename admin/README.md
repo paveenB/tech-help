@@ -8,7 +8,7 @@ This is Decap CMS 3.19.0, using its official `test-repo` backend, manual configu
 1. Guides → Find Mac settings. Edit a title/step and inspect the preview.
 2. Save. Inspect Workflow and move the draft through review and ready, then simulate publishing.
 3. Reopen the entry to confirm the changed value is retained within this browser tab.
-4. Electra Knowledge → Prepared answers. Expand an answer and edit its steps. The preview shows answer cards and source links.
+4. Sue Knowledge → Prepared answers. Expand an answer and edit its steps. The preview shows answer cards and source links.
 5. Optionally test Media with a non-sensitive sample image. Uploads stay in browser memory.
 6. Download saved test edits if you want a record. This export is not an automatic publishing/import package and does not capture unsaved typing. In-memory image blobs are not portable exported attachments.
 7. Reload the editor to reset everything to the public sample data.
@@ -19,7 +19,7 @@ All drafts, publishes and media edits are temporary browser memory. There is no 
 ## Enabling real editing later
 - Confirm authentication hosting, register the OAuth app and configure the appropriate backend. Standard Decap GitHub authentication needs a server component and repository push permissions. SU SSO is a separate requirement, not provided by this demo.
 - Use a preview branch and configure GitHub branch protections/required review to enforce contributor versus publisher rights; the editor's workflow buttons alone do not enforce staff separation.
-- Store instructions as structured content and add a build step to generate site HTML and public Electra knowledge from the same published sources. Preserve all current URLs and anchors.
+- Store instructions as structured content and add a build step to generate site HTML and public Sue knowledge from the same published sources. Preserve all current URLs and anchors.
 - Keep source uploads needing privacy review out of the public repository, including draft branches. This repo and its Git history are public.
 - Validate unique answer IDs, public-safe links, guide references, required image alternative text, public-safe status and review dates during the build. Index only published public-safe content for AI.
 - File parsing/OCR and AI conversation endpoints still need a separate service. Do not put API secrets in CMS configuration or browser JavaScript.

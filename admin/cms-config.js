@@ -25,7 +25,7 @@ window.decapPilotConfig = {
       }]
     },
     {
-      name: 'electra', label: 'Electra Knowledge', delete: false,
+      name: 'electra', label: 'Sue Knowledge', delete: false,
       files: [{
         name:'answers',label:'Prepared answers',file:'electra-knowledge.json',format:'json',
         fields:[

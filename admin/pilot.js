@@ -36,7 +36,7 @@
     });
     CMS.registerPreviewTemplate('answers', props => {
       const entries = props.entry.getIn(['data','entries']);
-      return h('div',{},h('h1',{},'Electra answers'),h('p',{className:'notice'},'Preview only. These edits do not affect the public chat.'),
+      return h('div',{},h('h1',{},'Sue answers'),h('p',{className:'notice'},'Preview only. These edits do not affect the public chat.'),
         ...(entries ? entries.toJS() : []).map(item => h('article',{key:item.id},h('small',{},item.id),h('h2',{},item.title),h('ol',{},(item.steps||[]).map((s,i)=>h('li',{key:i},s))),sourceLink(item.url)))
       );
     });
@@ -44,7 +44,7 @@
       const data = entry.get('data');
       if (entry.get('collection') === 'electra') {
         const entries = data.get('entries')?.toJS() || [];
-        if (new Set(entries.map(e=>e.id)).size !== entries.length) throw new Error('Each Electra answer needs a unique ID.');
+        if (new Set(entries.map(e=>e.id)).size !== entries.length) throw new Error('Each Sue answer needs a unique ID.');
         if (entries.some(e=>!/^[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/.test(e.url))) throw new Error('Use relative source links such as mac-basics.html#sound.');
       }
       return data;

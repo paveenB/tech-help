@@ -4,16 +4,16 @@
   if (!launcher || document.getElementById('electra-panel')) return;
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'floating-help electra-launcher';
-  button.textContent = 'Ask Electra'; button.setAttribute('aria-controls', 'electra-panel');
+  button.textContent = 'Ask Sue'; button.setAttribute('aria-controls', 'electra-panel');
   button.setAttribute('aria-expanded', 'false'); launcher.replaceWith(button);
   const panel = document.createElement('section');
   panel.id = 'electra-panel'; panel.hidden = true; panel.setAttribute('aria-labelledby', 'electra-title');
-  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Electra</h2><span>Your Technology Help assistant</span></div><button type="button" aria-label="Close Electra">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Electra" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Electra’s knowledge</a></p>';
+  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your SU Electronic Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Sue’s knowledge</a></p>';
   document.body.append(panel);
   const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
   const suggestions = panel.querySelector('.electra-suggestions');
   let knowledge, context = '', busy = false;
-  function message(text, who = 'Electra') {
+  function message(text, who = 'Sue') {
     const item = document.createElement('div'); item.className = 'electra-message';
     const label = document.createElement('strong'); label.textContent = who;
     const body = document.createElement('p'); body.textContent = text;
@@ -28,9 +28,9 @@
   }
   function close() {panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus();}
   button.onclick = () => panel.hidden ? open() : close();
-  panel.querySelector('[aria-label="Close Electra"]').onclick = close;
+  panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
-  message('Hi, I’m Electra. What are you trying to do? I can help with common Zoom, Mac, iPad, and presentation tasks.');
+  message('Hi, I’m Sue, your SU Electronic Assistant. What do you need help with today? I can help with common Zoom, Mac, iPad, and presentation tasks.');
   choices(['Sign in to Zoom', 'No sound', 'Share my screen', 'Connect with HDMI']);
   async function loadKnowledge() {
     if (!knowledge) {
