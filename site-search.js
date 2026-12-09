@@ -75,13 +75,8 @@
 (() => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css'; document.head.append(css);
   const engine = document.createElement('script'); engine.src = 'electra-engine.js';
-  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=pilot-review-1'; document.body.append(ui);};
+  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=pilot-internal-1'; document.body.append(ui);};
   document.body.append(engine);
 })();
 
 
-(() => {
-  const footer=document.querySelector('.footer .wrap');
-  if(!footer||footer.querySelector('[data-pilot-review]'))return;
-  const link=document.createElement('a');link.href='review-pilot.html';link.textContent='Pilot review and feedback';link.dataset.pilotReview='true';link.className='pilot-footer-review';footer.append(link);
-})();
