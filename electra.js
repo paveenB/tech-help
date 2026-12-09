@@ -31,10 +31,10 @@
   panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
   message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can help with common Zoom, Mac, iPad, and presentation tasks.');
-  choices(['Sign in to Zoom', 'No sound', 'Share my screen', 'Connect with HDMI']);
+  choices(['Wi-Fi not working', 'No picture', 'No sound', 'Share my screen']);
   async function loadKnowledge() {
     if (!knowledge) {
-      const response = await fetch('electra-knowledge.json');
+      const response = await fetch('electra-knowledge.json?v=troubleshooting-1');
       if (!response.ok) throw new Error('Knowledge unavailable');
       const data = await response.json();
       if (!Array.isArray(data.entries)) throw new Error('Invalid knowledge');
@@ -56,7 +56,7 @@
       choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
     }
     if (/\b(sound|audio|hear|speaker|mic|microphone)\b/.test(q) && !/\b(zoom|mac|macbook|ipad)\b/.test(q)) {
-      context = 'audio'; message('Is the sound problem in Zoom, or with sound playing from your Mac?'); choices(['Zoom audio','Mac sound']); return;
+      context = 'audio'; message('Where is the sound missing: in the room, in a Zoom conversation, or in a video shared through Zoom?'); choices(['Room sound','Zoom microphone and speaker','Zoom video sound']); return;
     }
     if (/\b(share|mirror)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|hdmi|apple|powerpoint|keynote)\b/.test(q)) {
       context = 'share'; message('Where do you want to show your screen?'); choices(['Share in Zoom','Mac Apple TV','iPad Apple TV']); return;

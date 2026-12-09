@@ -166,6 +166,83 @@
         "For faculty and staff, look in Panopto under My Folder → Zoom Recordings.",
         "Open the guide for transfer and destination-folder details."
       ]
+    },
+    {
+      "id": "wifi",
+      "title": "Troubleshoot Wi-Fi or internet",
+      "url": "troubleshooting.html#wifi",
+      "terms": "wifi wi-fi wireless internet network connection offline disconnected campus",
+      "steps": [
+        "On a Mac: Apple menu → System Settings → Wi-Fi. On an iPad: Settings → Wi-Fi. Check that Wi-Fi is on and the intended network is selected.",
+        "Try two websites and note whether another device in the same location has the same issue.",
+        "For campus sign-in or connection failures, tell OIT the building/room, device, network name, and exact error. Do not share your password."
+      ]
+    },
+    {
+      "id": "mac-wifi",
+      "title": "Check Wi-Fi on a Mac",
+      "url": "troubleshooting.html#wifi",
+      "terms": "mac macbook wifi wi-fi wireless internet network offline",
+      "steps": [
+        "Open Apple menu at the top-left → System Settings → Wi-Fi. Check the selected network.",
+        "Try two different websites. If safe to interrupt your session, turn Wi-Fi off and back on.",
+        "If it still fails, report the location, network name, and error to OIT. Ask OIT before removing managed network profiles."
+      ]
+    },
+    {
+      "id": "ipad-wifi",
+      "title": "Check Wi-Fi on an iPad",
+      "url": "troubleshooting.html#wifi",
+      "terms": "ipad wifi wi-fi wireless internet network offline",
+      "steps": [
+        "Open Settings → Wi-Fi and select the intended network. A checkmark confirms the connection.",
+        "Open Safari and try a website. Note whether another device in the same location has the same issue.",
+        "Contact OIT for campus account or network problems. Keep passwords private."
+      ]
+    },
+    {
+      "id": "no-picture",
+      "title": "Fix a missing room picture",
+      "url": "troubleshooting.html#no-picture",
+      "terms": "picture projector tv television blank black screen no signal display laptop hdmi usb c apple tv mac macbook",
+      "steps": [
+        "Wake the room display and select the source that matches your room computer, cable, or Apple TV. Room labels vary.",
+        "Reconnect the accessible laptop cable/adapter, or check the selected Apple TV in Screen Mirroring.",
+        "On a Mac, open System Settings → Displays. If you only see wallpaper, move the presentation to the extended screen or switch to mirroring."
+      ]
+    },
+    {
+      "id": "room-sound",
+      "title": "Fix sound playing in the room",
+      "url": "troubleshooting.html#room-sound",
+      "terms": "room classroom mac macbook audio sound speaker hear silent video volume tv hdmi",
+      "steps": [
+        "Check volume and mute in the video or app.",
+        "On a Mac, open Apple menu → System Settings → Sound → Output and select the intended room display or speaker.",
+        "Check room volume and mute, then play a short test. HDMI/Apple TV does not automatically connect the room microphone or camera."
+      ]
+    },
+    {
+      "id": "zoom-permissions",
+      "title": "Allow Zoom screen sharing on a Mac",
+      "url": "troubleshooting.html#zoom-permissions",
+      "terms": "zoom mac macbook permission permissions screen recording cannot share blocked privacy security",
+      "steps": [
+        "Open Apple menu → System Settings → Privacy & Security → Screen & System Audio Recording (or Screen Recording).",
+        "Enable Zoom/Zoom Workplace. If prompted, reopen Zoom at a suitable moment; this may disconnect your meeting.",
+        "Rejoin and try Share again. If the host disabled sharing or settings are managed, ask the host or OIT."
+      ]
+    },
+    {
+      "id": "zoom-video-sound",
+      "title": "Share video sound with Zoom participants",
+      "url": "troubleshooting.html#zoom-sound",
+      "terms": "zoom video audio sound share sharing participants hear movie music",
+      "steps": [
+        "In Zoom, select Share and choose the intended window or screen.",
+        "Enable Share sound, then start sharing. This is separate from selecting your microphone.",
+        "Ask a participant to confirm that they hear the video. Stop sharing when finished."
+      ]
     }
   ]
 }
