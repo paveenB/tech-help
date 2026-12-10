@@ -243,6 +243,27 @@
         "Enable Share sound, then start sharing. This is separate from selecting your microphone.",
         "Ask a participant to confirm that they hear the video. Stop sharing when finished."
       ]
+    },
+    {
+      "id": "canvas-sign-in",
+      "title": "Sign in to Canvas",
+      "url": "canvas-sign-in.html",
+      "terms": "canvas sign in login course courses sunet sso",
+      "steps": [
+        "Open su.instructure.com using your university account.",
+        "Complete university sign-in and your own verification prompt if asked, then open the course you need.",
+        "For account-specific access or a course you cannot find, contact OIT through the service portal."
+      ]
+    },
+    {
+      "id": "apps-software",
+      "title": "Find app and software help",
+      "url": "apps-software.html",
+      "terms": "apps software applications canvas microsoft office google workspace help",
+      "steps": [
+        "Choose Canvas, presentations, Zoom, or Panopto from Apps & Software.",
+        "For a software license, installation, or access request, use the OIT portal. Eligibility and availability depend on the university."
+      ]
     }
   ]
 }

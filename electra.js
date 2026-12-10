@@ -8,19 +8,8 @@
   button.setAttribute('aria-expanded', 'false'); launcher.replaceWith(button);
   const panel = document.createElement('section');
   panel.id = 'electra-panel'; panel.hidden = true; panel.setAttribute('aria-labelledby', 'electra-title');
-  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your OIT Technology Help Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Guided prototype · Answers from selected site guides. No live agent or generative AI connected yet.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><p class="electra-footer">Avoid personal information and passwords. <a href="resources.html#support">Contact the Help Desk</a> · <a href="electra-knowledge.html">About Sue’s knowledge</a></p>';
+  panel.innerHTML = '<div class="electra-header"><div><h2 id="electra-title">Sue</h2><span>Your OIT Technology Help Assistant</span></div><button type="button" aria-label="Close Sue">×</button></div><p class="electra-notice">Pilot · Prepared technology answers. No live agent or ticket submission in chat.</p><div class="electra-messages" role="log" aria-label="Conversation with Sue" aria-live="polite" aria-relevant="additions"></div><div class="electra-suggestions" aria-label="Suggested questions"></div><form class="electra-form"><label for="electra-question">What do you need help with?</label><div><input id="electra-question" maxlength="500" autocomplete="off" placeholder="For example: Sign in to Zoom"><button type="submit">Ask</button></div></form><div class="electra-handoff" aria-label="OIT assistance"><a href="https://su.teamdynamix.com/TDClient/2836/Portal/Home/" target="_blank" rel="noopener" aria-label="Submit a ticket in the OIT portal (opens in a new tab)">Submit a ticket ↗</a><a href="resources.html#support">Contact OIT</a><a href="tel:+15406655555">Call OIT</a></div><p class="electra-footer">Keep passwords and private information out of chat. <a href="electra-knowledge.html">About Sue</a></p>';
   document.body.append(panel);
-  const intro = document.createElement('aside');
-  intro.className = 'electra-intro';
-  intro.setAttribute('aria-label', 'Meet Sue');
-  intro.innerHTML = '<div><strong>Need technology help?</strong><p>Ask Sue for quick steps and illustrated guides.</p></div><button type="button" aria-label="Dismiss Sue introduction">×</button>';
-  try { intro.hidden = sessionStorage.getItem('sue-intro-dismissed') === '1'; } catch (_) {}
-  document.body.append(intro);
-  function dismissIntro() {
-    intro.hidden = true;
-    try { sessionStorage.setItem('sue-intro-dismissed', '1'); } catch (_) {}
-  }
-  intro.querySelector('button').onclick = () => { dismissIntro(); button.focus(); };
   const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
   const suggestions = panel.querySelector('.electra-suggestions');
   let knowledge, context = '', busy = false;
@@ -35,17 +24,17 @@
     for (const text of items) {const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => ask(text); suggestions.append(b);}
   }
   function open() {
-    dismissIntro(); panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
+    panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
   }
   function close() {panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus();}
   button.onclick = () => panel.hidden ? open() : close();
   panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
-  message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can help with common Zoom, Mac, iPad, and presentation tasks.');
+  message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can explain common technology tasks and point you to OIT for individual help or requests.');
   choices(['Wi-Fi not working', 'No picture', 'No sound', 'Share my screen']);
   async function loadKnowledge() {
     if (!knowledge) {
-      const response = await fetch('electra-knowledge.json?v=troubleshooting-1');
+      const response = await fetch('electra-knowledge.json?v=base-cleanup-1');
       if (!response.ok) throw new Error('Knowledge unavailable');
       const data = await response.json();
       if (!Array.isArray(data.entries)) throw new Error('Invalid knowledge');
@@ -58,15 +47,21 @@
     input.value = ''; message(query, 'You'); choices([]);
     const q = query.toLowerCase();
     if (/^(new question|start over|reset)$/.test(q)) {context = ''; message('What would you like help with?'); choices(['Sign in to Zoom','No sound','Share my screen']); return;}
-    if (/\b(human|helpdesk|help desk|live chat|support|emergency)\b/.test(q)) {
-      const m = message('Live chat is not connected. Contact the Help Desk at 540-665-5555 or helpdesk@su.edu.');
-      const a = document.createElement('a'); a.href = 'resources.html#support'; a.textContent = 'View support options'; m.append(a); return;
+    const referral = window.ElectraEngine.referral(query);
+    if (referral) {
+      context = '';
+      const m = message(referral);
+      const a = document.createElement('a'); a.href = 'https://su.teamdynamix.com/TDClient/2836/Portal/Home/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open the OIT portal (new tab)'; m.append(a);
+      const p = document.createElement('p'); p.textContent = 'For a problem interrupting a class or meeting, call 540-665-5555. I have not submitted a ticket.'; m.append(p); choices(['New question']); return;
+    }
+    if (/\b(?:room|classroom|conference room|study room)\s*#?\s*\d+[a-z]?\b|\bhpb\s*\d+/i.test(q)) {
+      context = ''; message('I do not yet have verified instructions for that specific room. Equipment and source labels vary. Which connection are you using? For room-specific assistance, use the OIT portal or call OIT.'); choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
     }
     if (/\bzoom rooms?\b|\btap\b|\bqsys\b/.test(q) && !/\bcomputer|laptop\b/.test(q)) {
       message('Zoom Room instructions on this site are review drafts. I cannot confirm that a room has a deployed Zoom Room. For presenting now, which source are you using?');
       choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
     }
-    if (/\b(sound|audio|hear|speaker|mic|microphone)\b/.test(q) && !/\b(zoom|mac|macbook|ipad)\b/.test(q)) {
+    if (/\b(sound|audio|hear|speaker|mic|microphone)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|room|classroom)\b/.test(q)) {
       context = 'audio'; message('Where is the sound missing: in the room, in a Zoom conversation, or in a video shared through Zoom?'); choices(['Room sound','Zoom microphone and speaker','Zoom video sound']); return;
     }
     if (/\b(share|mirror)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|hdmi|apple|powerpoint|keynote)\b/.test(q)) {
@@ -78,7 +73,7 @@
     busy = true; panel.querySelector('form button').disabled = true;
     try {
       const found = window.ElectraEngine.find(effective, await loadKnowledge());
-      if (!found.length) {message('I specialize in OIT technology help. I don’t have a matching answer in this prototype. For a technology issue, try a more specific task or contact the Help Desk. For other university questions, contact the relevant department.'); choices(['Sign in to Zoom','Connect with HDMI','Contact support']); return;}
+      if (!found.length) {message('I don’t have a reliable answer for that in this pilot. For technology help or a service request, use Submit a ticket or Contact OIT below. For other university questions, contact the relevant department.'); choices(['New question','Contact support']); return;}
       const entry = found[0]; const item = message(entry.title);
       const list = document.createElement('ol');
       for (const step of entry.steps) {const li = document.createElement('li'); li.textContent = step; list.append(li);}

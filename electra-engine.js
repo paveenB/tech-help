@@ -12,7 +12,7 @@
     if (/\b(wi[ -]?fi|internet|wireless|offline)\b/.test(q)) preferred = /\bipad\b/.test(q) ? 'ipad-wifi' : /\b(mac|macbook)\b/.test(q) ? 'mac-wifi' : 'wifi';
     else if (/\bzoom\b/.test(q) && /\b(permission|permissions|recording|blocked)\b/.test(q) && /\b(screen|share|sharing|privacy)\b/.test(q)) preferred = 'zoom-permissions';
     else if (/\bzoom\b/.test(q) && /\b(sound|audio|hear)\b/.test(q) && /\b(video|movie|music|sharing|share)\b/.test(q) && !/\b(mic|microphone|voice)\b/.test(q)) preferred = 'zoom-video-sound';
-    else if (!/\bzoom\b/.test(q) && /\b(sound|audio|speaker|silent)\b/.test(q)) preferred = 'room-sound';
+    else if (!/\b(zoom|ipad)\b/.test(q) && /\b(sound|audio|speaker|silent)\b/.test(q)) preferred = 'room-sound';
     else if (!/\bzoom\b/.test(q) && /no (picture|signal)|blank (screen|display)|black screen/.test(q)) preferred = 'no-picture';
     return entries.map(entry => {
       const bag = new Set(words(entry.title + ' ' + entry.terms));
@@ -24,7 +24,14 @@
       return {entry, score, coverage: score / terms.length};
     }).filter(r => r.score >= Math.min(2, terms.length) && r.coverage >= 0.45).sort((a, b) => b.score - a.score).slice(0, 3).map(r => r.entry);
   }
-  const api = {words, find};
+  function referral(query) {
+    const q = String(query).toLowerCase().replace(/[’']/g, '');
+    if (/\b(password|passcode|verification code|student record|personal information|private information|locked account|unlock.*account)\b/.test(q)) return 'For account recovery or private information, use OIT’s approved support process. Do not enter passwords, verification codes, or sensitive information here.';
+    if (/\b(ticket|helpdesk|help desk|human|live chat|support|additional help)\b|still (?:doesnt|does not|isnt|is not) work|didnt work|did not work|not resolved|need more help/.test(q)) return 'OIT can help with an unresolved problem. Use the service portal to submit a ticket or request, or contact the Help Desk. Live chat is not connected.';
+    if (/\brequest\b|\b(?:need|want)\s+(?:access|a license|software installed|equipment|a loaner)\b/.test(q)) return 'Access, software, licensing, equipment, and other service requests go through the OIT portal. Sign in there if prompted and choose the appropriate request.';
+    return '';
+  }
+  const api = {words, find, referral};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ElectraEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

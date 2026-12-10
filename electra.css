@@ -15,3 +15,5 @@
 @media(max-width:600px){.electra-launcher.floating-help{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:52px;padding:10px 18px;font-size:16px}.electra-intro{right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(282px,calc(100% - 24px))}#electra-panel{right:8px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);height:min(640px,calc(100dvh - 94px - env(safe-area-inset-bottom,0px)));border-radius:14px}.electra-header{padding:10px 14px}}
 @media(max-height:520px){#electra-panel{top:8px;bottom:8px;height:calc(100dvh - 16px);z-index:1003}.electra-notice{padding:4px 12px}.electra-footer{padding-bottom:6px}.electra-header{padding:5px 12px}}
 @media print{#electra-panel,.electra-intro,.electra-launcher.floating-help{display:none!important}}
+
+.electra-handoff{flex-shrink:0;display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.electra-handoff a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border:1px solid #c4ced6;border-radius:8px;color:#002d62;font-size:12px;font-weight:650;text-decoration:underline;box-sizing:border-box}.electra-handoff a:first-child{background:#eef3f6}
