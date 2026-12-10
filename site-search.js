@@ -52,7 +52,7 @@
     return topics.filter(topic => {
       const text = `${topic.title} ${topic.detail} ${topic.terms}`.toLowerCase();
       return words.every(word => text.includes(word));
-    }).slice(0, 7);
+    }).sort((a,b) => {const score=t=>words.filter(w=>t.title.toLowerCase().includes(w)).length;return score(b)-score(a)||a.title.length-b.title.length;}).slice(0, 7);
   }
 
   function render() {
