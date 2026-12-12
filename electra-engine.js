@@ -7,6 +7,7 @@
   function find(query, entries) {
     const terms = [...new Set(words(query))];
     if (!terms.length) return [];
+    if (terms.includes('canva')) return entries.filter(entry => entry.id === 'canva');
     const q = String(query).toLowerCase();
     let preferred = '';
     if (/\b(wi[ -]?fi|internet|wireless|offline)\b/.test(q)) preferred = /\bipad\b/.test(q) ? 'ipad-wifi' : /\b(mac|macbook)\b/.test(q) ? 'mac-wifi' : 'wifi';

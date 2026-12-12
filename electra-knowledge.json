@@ -264,6 +264,17 @@
         "Choose Canvas, presentations, Zoom, or Panopto from Apps & Software.",
         "For a software license, installation, or access request, use the OIT portal. Eligibility and availability depend on the university."
       ]
+    },
+    {
+      "id": "canva",
+      "title": "Present with Canva",
+      "url": "presentation-help.html#canva",
+      "terms": "canva design presentation slides slideshow presenter view notes fullscreen full screen login sign in",
+      "steps": [
+        "Open your Canva presentation. Select Present in the top menu, or Share → Present.",
+        "Choose full screen or Presenter view. Keep the presenter window private and show or share the audience window.",
+        "Check what the room or Zoom participants see. For Canva account or licensing help, use Contact OIT."
+      ]
     }
   ]
 }

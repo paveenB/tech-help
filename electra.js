@@ -34,7 +34,7 @@
   choices(['Wi-Fi not working', 'No picture', 'No sound', 'Share my screen']);
   async function loadKnowledge() {
     if (!knowledge) {
-      const response = await fetch('electra-knowledge.json?v=base-cleanup-1');
+      const response = await fetch('electra-knowledge.json?v=canva-1');
       if (!response.ok) throw new Error('Knowledge unavailable');
       const data = await response.json();
       if (!Array.isArray(data.entries)) throw new Error('Invalid knowledge');
