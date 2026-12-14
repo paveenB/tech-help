@@ -91,8 +91,18 @@
 (() => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css?v=header-sue-1'; document.head.append(css);
   const engine = document.createElement('script'); engine.src = 'electra-engine.js?v=mac-onboarding-1';
-  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=header-sue-1'; document.body.append(ui);};
+  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=policies-1'; document.body.append(ui);};
   document.body.append(engine);
 })();
 
 
+
+(() => {
+  const footer = document.querySelector('.footer .wrap');
+  if (footer && !footer.querySelector('a[href="electra-knowledge.html#policies"]')) {
+    const link = document.createElement('a');
+    link.href = 'electra-knowledge.html#policies';
+    link.textContent = 'Privacy & University Policies';
+    footer.append(link);
+  }
+})();
