@@ -23,11 +23,22 @@
     suggestions.replaceChildren();
     for (const text of items) {const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => ask(text); suggestions.append(b);}
   }
-  function open() {
-    panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus();
+  const headerButton = document.createElement('button');
+  headerButton.type = 'button'; headerButton.className = 'sue-header-button';
+  headerButton.textContent = 'Ask Sue'; headerButton.setAttribute('aria-controls', 'electra-panel');
+  headerButton.setAttribute('aria-expanded', 'false');
+  document.querySelector('.nav-topics')?.append(headerButton);
+  let returnFocus = button;
+  function open(source = button) {
+    returnFocus = source; panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true'); headerButton.setAttribute('aria-expanded', 'true'); input.focus();
   }
-  function close() {panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus();}
-  button.onclick = () => panel.hidden ? open() : close();
+  function close() {
+    panel.hidden = true; button.setAttribute('aria-expanded', 'false');
+    headerButton.setAttribute('aria-expanded', 'false'); returnFocus.focus();
+  }
+  headerButton.onclick = () => open(headerButton);
+  button.onclick = () => panel.hidden ? open(button) : close();
   panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
   message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can explain common technology tasks and point you to OIT for individual help or requests.');
