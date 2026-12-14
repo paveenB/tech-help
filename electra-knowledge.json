@@ -278,11 +278,11 @@
     },
     {
       "id": "mac-new",
-      "title": "Moving from Windows to Mac",
+      "title": "New to Mac",
       "terms": "new beginner windows switching switch pc onboarding getting started macos mac macbook",
       "url": "windows-to-mac.html#desktop",
       "steps": [
-        "Start with the illustrated Windows-to-Mac guide.",
+        "Start with the illustrated New to Mac guide.",
         "Use Finder for files, Spotlight for apps, and System Settings for device preferences."
       ]
     },
