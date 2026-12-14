@@ -275,6 +275,76 @@
         "Choose full screen or Presenter view. Keep the presenter window private and show or share the audience window.",
         "Check what the room or Zoom participants see. For Canva account or licensing help, use Contact OIT."
       ]
+    },
+    {
+      "id": "mac-new",
+      "title": "Moving from Windows to Mac",
+      "terms": "new beginner windows switching switch pc onboarding getting started macos mac macbook",
+      "url": "windows-to-mac.html#desktop",
+      "steps": [
+        "Start with the illustrated Windows-to-Mac guide.",
+        "Use Finder for files, Spotlight for apps, and System Settings for device preferences."
+      ]
+    },
+    {
+      "id": "mac-files",
+      "title": "Find files and downloads on Mac",
+      "terms": "finder file explorer files folders download downloads documents desktop saved missing mac macbook",
+      "url": "windows-to-mac.html#files",
+      "steps": [
+        "Open Finder from the Dock, then choose Downloads or Documents in the sidebar.",
+        "You can also choose Go → Downloads. For a missing browser download, check its download list."
+      ]
+    },
+    {
+      "id": "mac-apps",
+      "title": "Find and open Mac apps",
+      "terms": "start menu spotlight applications programs launch open apps app find search mac macbook",
+      "url": "windows-to-mac.html#apps",
+      "steps": [
+        "Press Command + Space, type the app name, then Return.",
+        "Or open an app from the Dock or Finder → Go → Applications."
+      ]
+    },
+    {
+      "id": "mac-click",
+      "title": "Right-click on Mac",
+      "terms": "right click rightclick trackpad mouse scroll scrolling gestures mac macbook",
+      "url": "windows-to-mac.html#click",
+      "steps": [
+        "Click with two fingers on the trackpad, or hold Control while clicking.",
+        "Adjust scrolling and gestures in System Settings → Trackpad or Mouse."
+      ]
+    },
+    {
+      "id": "mac-shortcuts",
+      "title": "Copy, paste, and switch apps on Mac",
+      "terms": "copy paste ctrl control command keyboard shortcut shortcuts undo save alt tab switch apps mac macbook",
+      "url": "windows-to-mac.html#shortcuts",
+      "steps": [
+        "Use Command + C to copy and Command + V to paste. Command + Z undoes; Command + S saves.",
+        "Use Command + Tab to switch apps. The Command key is beside the Space bar."
+      ]
+    },
+    {
+      "id": "mac-quit",
+      "title": "Quit or unfreeze a Mac app",
+      "terms": "quit close red button frozen freeze stuck unresponsive task manager ctrl alt delete force quit exit mac macbook",
+      "url": "windows-to-mac.html#windows",
+      "steps": [
+        "The red button closes a window; Command + Q quits the app. Save first.",
+        "If an app is unresponsive, press Option + Command + Esc, select it, and choose Force Quit. Unsaved changes may be lost."
+      ]
+    },
+    {
+      "id": "mac-screenshot",
+      "title": "Take a screenshot on Mac",
+      "terms": "screenshot screenshots snip snipping print screen capture mac macbook",
+      "url": "windows-to-mac.html#screenshots",
+      "steps": [
+        "Press Shift + Command + 4 and drag over the area to capture.",
+        "Shift + Command + 5 opens more options and the save location. Check for private information before sharing."
+      ]
     }
   ]
 }

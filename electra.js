@@ -31,10 +31,10 @@
   panel.querySelector('[aria-label="Close Sue"]').onclick = close;
   panel.addEventListener('keydown', event => {if (event.key === 'Escape') close();});
   message('Hi, I’m Sue, your SU Electronic Assistant for OIT technology help. What do you need help with today? I can explain common technology tasks and point you to OIT for individual help or requests.');
-  choices(['Wi-Fi not working', 'No picture', 'No sound', 'Share my screen']);
+  choices(['Wi-Fi not working', 'No picture', 'No sound', 'New to Mac']);
   async function loadKnowledge() {
     if (!knowledge) {
-      const response = await fetch('electra-knowledge.json?v=canva-1');
+      const response = await fetch('electra-knowledge.json?v=mac-onboarding-1');
       if (!response.ok) throw new Error('Knowledge unavailable');
       const data = await response.json();
       if (!Array.isArray(data.entries)) throw new Error('Invalid knowledge');

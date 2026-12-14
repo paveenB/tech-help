@@ -15,6 +15,17 @@
     else if (/\bzoom\b/.test(q) && /\b(sound|audio|hear)\b/.test(q) && /\b(video|movie|music|sharing|share)\b/.test(q) && !/\b(mic|microphone|voice)\b/.test(q)) preferred = 'zoom-video-sound';
     else if (!/\b(zoom|ipad)\b/.test(q) && /\b(sound|audio|speaker|silent)\b/.test(q)) preferred = 'room-sound';
     else if (!/\bzoom\b/.test(q) && /no (picture|signal)|blank (screen|display)|black screen/.test(q)) preferred = 'no-picture';
+    const macContext = !/\b(ipad|iphone|android)\b/.test(q);
+    if (macContext && !/\bzoom\b/.test(q)) {
+      if (/\b(screenshot|screenshots|snipping|snip|print screen)\b/.test(q)) preferred = 'mac-screenshot';
+      else if (/\b(force quit|frozen|unresponsive|task manager)\b|(?:close|quit).*(?:app|window)|(?:app|program).*(?:still open|still running)|red (?:button|dot)|ctrl alt delete/.test(q)) preferred = 'mac-quit';
+      else if (/\b(copy|paste|shortcut|shortcuts|ctrl c|ctrl v|alt tab|command tab)\b/.test(q)) preferred = 'mac-shortcuts';
+      else if (/right[ -]?click|\b(scrolling|trackpad|gestures)\b/.test(q)) preferred = 'mac-click';
+      else if (/file explorer|\b(downloads|downloaded|finder)\b/.test(q)) preferred = 'mac-files';
+      else if (/start menu|\bspotlight\b|(?:find|open|launch).*(?:app|program)/.test(q)) preferred = 'mac-apps';
+      else if (/new to (?:a )?mac|windows to mac|(?:switch|switching|moving).*(?:windows|mac)|mac beginner/.test(q)) preferred = 'mac-new';
+      else if (/\b(mac|macbook)\b/.test(q) && /\b(sound|audio|speaker)\b/.test(q)) preferred = 'mac-sound';
+    }
     return entries.map(entry => {
       const bag = new Set(words(entry.title + ' ' + entry.terms));
       let score = terms.reduce((sum, term) => sum + (bag.has(term) ? 1 : 0), 0);
