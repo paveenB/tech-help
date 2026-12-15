@@ -345,6 +345,17 @@
         "Press Shift + Command + 4 and drag over the area to capture.",
         "Shift + Command + 5 opens more options and the save location. Check for private information before sharing."
       ]
+    },
+    {
+      "id": "iphone-airplay",
+      "title": "Connect an iPhone to Apple TV",
+      "url": "ipad-basics.html#ipad-tv",
+      "terms": "iphone ios apple tv airplay screen mirroring control center",
+      "steps": [
+        "Wake the room display, select the Apple TV source, and note the destination name shown in the room.",
+        "Open Control Center: swipe down from the top-right on iPhone with Face ID, or up from the bottom on iPhone with a Home button.",
+        "Tap Screen Mirroring, choose the room’s Apple TV, and enter the displayed code if prompted. Stop Mirroring when finished."
+      ]
     }
   ]
 }

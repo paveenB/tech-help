@@ -3,7 +3,7 @@
   function normalize(text) {
     return String(text).toLowerCase().replace(/[’']/g, '').replace(/\bmac\s?os\b|\bmacbook\b|\bimac\b/g,'mac').replace(/\bwi[ -]?fi\b/g,'wifi')
       .replace(/\bwindwos\b/g,'windows').replace(/\bscreeenshot\b|\bscreensot\b/g,'screenshot').replace(/\bmicrofone\b|\bmicrphone\b/g,'microphone')
-      .replace(/\bpower point\b/g,'powerpoint').replace(/\bright-click\b/g,'right click').replace(/\bsign-in\b/g,'sign in');
+      .replace(/\bapple\s*tv\b/g,'apple tv').replace(/\bpower point\b/g,'powerpoint').replace(/\bright-click\b/g,'right click').replace(/\bsign-in\b/g,'sign in');
   }
   function words(text) { return normalize(text).match(/[a-z0-9]+/g) || []; }
   function deviceIn(q) {
@@ -54,7 +54,7 @@
     if (/new to (?:a )?mac|windows to mac|(?:switch|switching|moving|moved).*(?:windows|pc).*mac|mac beginner/.test(q)) return task('mac-new',['mac']);
     if (/hdmi|usb[ -]?c|\bwired\b/.test(q)) return task('hdmi');
     if (/room computer|mac mini|lectern computer|podium computer/.test(q)) return task('room-computer');
-    if (/apple tv|airplay/.test(q)) return {deviceTask:'airplay',devices:['mac','ipad']};
+    if (/apple tv|airplay/.test(q)) return {deviceTask:'airplay',devices:['mac','ipad','iphone']};
     if (/\bwifi\b|\binternet\b|\bwireless network\b|\boffline\b/.test(q)) return {deviceTask:'wifi',devices:['mac','ipad']};
     if (/screenshot|snipping|\bsnip\b|print\s*screen|screen capture/.test(q)) return task('mac-screenshot',['mac']);
     if (/force quit|frozen|unresponsive|task manager|(?:close|quit|exit).*(?:app|window|program)|(?:app|program).*(?:still open|still running)|red (?:button|dot)|ctrl alt delete/.test(q)) return task('mac-quit',['mac']);
@@ -83,7 +83,7 @@
     if (intent.devices && (!device || !intent.devices.includes(device))) return [];
     let id=intent.id;
     if(intent.deviceTask==='wifi') id=device==='ipad'?'ipad-wifi':'mac-wifi';
-    if(intent.deviceTask==='airplay') id=device==='ipad'?'ipad-share':'mac-airplay';
+    if(intent.deviceTask==='airplay') id=device==='ipad'?'ipad-share':device==='iphone'?'iphone-airplay':'mac-airplay';
     return entries.filter(e=>e.id===id).map(e=>({...e,steps:device && device!=='mac' ? e.steps.filter(step=>!step.startsWith('On a Mac,')) : e.steps}));
   }
   function find(query, entries) {
@@ -128,6 +128,13 @@
       if(intent.clarify==='picture') return reply('Is the missing picture on a room screen or on your own computer?',['Room projector no picture','Contact support']);
       if(intent.clarify==='app') return reply('Which presentation app are you using?',['PowerPoint presenter notes','Google Slides presenter notes','Keynote presenter notes','Canva presenter notes']);
       return reply('Where do you want to show your screen?',['Share in Zoom','Mac Apple TV','iPad Apple TV']);
+    }
+    if(intent.deviceTask==='airplay' && state.device==='windows') {
+      return reply('Windows does not include native AirPlay screen mirroring to Apple TV. These room AirPlay instructions are for Mac, iPhone, and iPad. Use the room’s HDMI/USB-C presentation connection instead; choose the matching laptop or guest source on the room controls.', ['Connect with HDMI','Room computer','New question'], {entry:select({id:'hdmi'},'windows',entries)[0]});
+    }
+    if(intent.deviceTask==='airplay' && !state.device) {
+      state.pending={kind:'device',query:q};
+      return reply('To mirror to a room’s Apple TV, use a Mac, iPhone, or iPad. Which device are you using?',['Mac','iPhone','iPad','Windows']);
     }
     if(intent.devices && !state.device) {
       state.pending={kind:'device',query:q};

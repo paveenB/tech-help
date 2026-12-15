@@ -90,8 +90,8 @@
 // Keep the support link usable until the assistant scripts finish loading.
 (() => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'electra.css?v=header-sue-1'; document.head.append(css);
-  const engine = document.createElement('script'); engine.src = 'electra-engine.js?v=sue-matching-2';
-  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=sue-matching-2'; document.body.append(ui);};
+  const engine = document.createElement('script'); engine.src = 'electra-engine.js?v=airplay-devices-1';
+  engine.onload = () => {const ui = document.createElement('script'); ui.src = 'electra.js?v=airplay-devices-1'; document.body.append(ui);};
   document.body.append(engine);
 })();
 
