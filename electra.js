@@ -12,7 +12,7 @@
   document.body.append(panel);
   const log = panel.querySelector('[role="log"]'), input = panel.querySelector('input');
   const suggestions = panel.querySelector('.electra-suggestions');
-  let knowledge, context = '', busy = false;
+  let knowledge, conversation = {}, busy = false;
   function message(text, who = 'Sue') {
     const item = document.createElement('div'); item.className = 'electra-message';
     const label = document.createElement('strong'); label.textContent = who;
@@ -56,44 +56,29 @@
   async function ask(raw) {
     const query = raw.trim(); if (!query || busy) return;
     input.value = ''; message(query, 'You'); choices([]);
-    const q = query.toLowerCase();
-    if (/^(new question|start over|reset)$/.test(q)) {context = ''; message('What would you like help with?'); choices(['Sign in to Zoom','No sound','Share my screen']); return;}
-    const referral = window.ElectraEngine.referral(query);
-    if (referral) {
-      context = '';
-      const m = message(referral);
-      const a = document.createElement('a'); a.href = 'https://su.teamdynamix.com/TDClient/2836/Portal/Home/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open the OIT portal (new tab)'; m.append(a);
-      const p = document.createElement('p'); p.textContent = 'For a problem interrupting a class or meeting, call 540-665-5555. I have not submitted a ticket.'; m.append(p); choices(['New question']); return;
-    }
-    if (/\b(?:room|classroom|conference room|study room)\s*#?\s*\d+[a-z]?\b|\bhpb\s*\d+/i.test(q)) {
-      context = ''; message('I do not yet have verified instructions for that specific room. Equipment and source labels vary. Which connection are you using? For room-specific assistance, use the OIT portal or call OIT.'); choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
-    }
-    if (/\bzoom rooms?\b|\btap\b|\bqsys\b/.test(q) && !/\bcomputer|laptop\b/.test(q)) {
-      message('Zoom Rooms are not available in every location. Check your room’s equipment or contact OIT to confirm its setup. Which source are you presenting from?');
-      choices(['Room computer','Connect with HDMI','Mac Apple TV','iPad Apple TV']); return;
-    }
-    if (/\b(sound|audio|hear|speaker|mic|microphone)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|room|classroom)\b/.test(q)) {
-      context = 'audio'; message('Where is the sound missing: in the room, in a Zoom conversation, or in a video shared through Zoom?'); choices(['Room sound','Zoom microphone and speaker','Zoom video sound']); return;
-    }
-    if (/\b(share|mirror)\b/.test(q) && !/\b(zoom|mac|macbook|ipad|hdmi|apple|powerpoint|keynote)\b/.test(q)) {
-      context = 'share'; message('Where do you want to show your screen?'); choices(['Share in Zoom','Mac Apple TV','iPad Apple TV']); return;
-    }
-    let effective = query;
-    if (/^(zoom|mac|macbook|ipad)$/.test(q) && context) effective += ' ' + context;
-    context = '';
     busy = true; panel.querySelector('form button').disabled = true;
     try {
-      const found = window.ElectraEngine.find(effective, await loadKnowledge());
-      if (!found.length) {message('I don’t have a reliable answer for that in this pilot. For technology help or a service request, use Submit a ticket or Contact OIT below. For other university questions, contact the relevant department.'); choices(['New question','Contact support']); return;}
-      const entry = found[0]; const item = message(entry.title);
-      const list = document.createElement('ol');
-      for (const step of entry.steps) {const li = document.createElement('li'); li.textContent = step; list.append(li);}
-      const a = document.createElement('a'); a.href = entry.url; a.textContent = 'Open source guide and screenshots';
-      item.append(list, a);
-      if (found.length > 1) {const p = document.createElement('p'); p.textContent = 'Related guides:'; item.append(p); for (const other of found.slice(1)) {const link = document.createElement('a'); link.href = other.url; link.textContent = other.title; link.className = 'electra-related'; item.append(link);}}
-      choices(['New question','Contact support']);
-    } catch (_) {message('I couldn’t load the guides. Please try again or use Resources & Support.'); choices(['Contact support']);}
-    finally {busy = false; panel.querySelector('form button').disabled = false; log.scrollTop = log.scrollHeight;}
+      const result = window.ElectraEngine.respond(query, await loadKnowledge(), conversation);
+      conversation = result.state;
+      if (result.message) message(result.message);
+      if (result.referral) {
+        const item = message('For a problem interrupting a class or meeting, call 540-665-5555. I have not submitted a ticket.');
+        const a = document.createElement('a');
+        a.href = 'https://su.teamdynamix.com/TDClient/2836/Portal/Home/';
+        a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open the OIT portal (new tab)'; item.append(a);
+      }
+      if (result.entry) {
+        const entry = result.entry, item = message(entry.title), list = document.createElement('ol');
+        for (const step of entry.steps) {const li = document.createElement('li'); li.textContent = step; list.append(li);}
+        const a = document.createElement('a'); a.href = entry.url; a.textContent = 'Open step-by-step guide';
+        item.append(list, a);
+      }
+      choices(result.choices);
+    } catch (_) {
+      message('I couldn’t load the guides. Please try again or use Contact OIT below.'); choices(['Contact support']);
+    } finally {
+      busy = false; panel.querySelector('form button').disabled = false; log.scrollTop = log.scrollHeight;
+    }
   }
   panel.querySelector('form').onsubmit = event => {event.preventDefault(); ask(input.value);};
   if (new URLSearchParams(location.search).get('electra') === 'open') open();
